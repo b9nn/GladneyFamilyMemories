@@ -40,7 +40,7 @@ export function Layout() {
       <footer className="fixed bottom-0 left-0 right-0 z-20 bg-blue-700 px-4 py-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl flex items-center justify-between text-xs text-white">
           <span>All Rights Reserved</span>
-          <span>Website by Ben and Tom Gladney</span>
+          <span>Website by Grandson Ben and Tom Gladney</span>
         </div>
       </footer>
       <Toaster />
