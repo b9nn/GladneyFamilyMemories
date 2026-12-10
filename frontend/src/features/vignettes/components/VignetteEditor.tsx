@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useEditor, EditorContent } from '@tiptap/react';
+import { useEditor, useEditorState, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Underline from '@tiptap/extension-underline';
 import Link from '@tiptap/extension-link';
 import Placeholder from '@tiptap/extension-placeholder';
+import { TextStyle, FontSize } from '@tiptap/extension-text-style';
 import { Mic, MicOff } from 'lucide-react';
 import { cn } from '@/lib/utils/utils';
 
@@ -54,6 +55,14 @@ function ToolbarButton({ onClick, active, children, title }: ToolbarButtonProps)
   );
 }
 
+const FONT_SIZES = [
+  { label: 'Small', value: '14px' },
+  { label: 'Normal', value: '' },
+  { label: 'Large', value: '18px' },
+  { label: 'Larger', value: '22px' },
+  { label: 'Huge', value: '28px' },
+] as const;
+
 type WindowWithSpeech = Window & {
   SpeechRecognition?: new () => SpeechRecognitionInstance;
   webkitSpeechRecognition?: new () => SpeechRecognitionInstance;
@@ -64,6 +73,8 @@ export function VignetteEditor({ content, onChange, placeholder = 'Start writing
     extensions: [
       StarterKit,
       Underline,
+      TextStyle,
+      FontSize,
       Link.configure({ openOnClick: false }),
       Placeholder.configure({ placeholder }),
     ],
@@ -71,6 +82,11 @@ export function VignetteEditor({ content, onChange, placeholder = 'Start writing
     onUpdate: ({ editor: ed }) => {
       onChange(JSON.stringify(ed.getJSON()));
     },
+  });
+
+  const currentFontSize = useEditorState({
+    editor,
+    selector: ({ editor: ed }) => (ed?.getAttributes('textStyle').fontSize as string | undefined) ?? '',
   });
 
   const [isListening, setIsListening] = useState(false);
@@ -127,6 +143,22 @@ export function VignetteEditor({ content, onChange, placeholder = 'Start writing
         <ToolbarButton onClick={() => editor.chain().focus().toggleUnderline().run()} active={editor.isActive('underline')} title="Underline">
           <span className="underline">U</span>
         </ToolbarButton>
+        <span className="w-px h-5 bg-border self-center mx-1" />
+        <select
+          value={FONT_SIZES.some((s) => s.value === currentFontSize) ? currentFontSize : ''}
+          onChange={(e) => {
+            const size = e.target.value;
+            if (size) editor.chain().focus().setFontSize(size).run();
+            else editor.chain().focus().unsetFontSize().run();
+          }}
+          title="Font size"
+          aria-label="Font size"
+          className="rounded bg-transparent px-1 py-1 text-sm text-muted-foreground hover:text-foreground hover:bg-accent focus:outline-none [&>option]:bg-background [&>option]:text-foreground"
+        >
+          {FONT_SIZES.map((s) => (
+            <option key={s.label} value={s.value}>{s.label}</option>
+          ))}
+        </select>
         <span className="w-px h-5 bg-border self-center mx-1" />
         <ToolbarButton onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()} active={editor.isActive('heading', { level: 2 })} title="Heading 2">
           H2

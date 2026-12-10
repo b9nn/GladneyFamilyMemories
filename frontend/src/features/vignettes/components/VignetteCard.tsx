@@ -3,6 +3,7 @@ import { generateHTML } from '@tiptap/core';
 import StarterKit from '@tiptap/starter-kit';
 import Underline from '@tiptap/extension-underline';
 import Link from '@tiptap/extension-link';
+import { TextStyle, FontSize } from '@tiptap/extension-text-style';
 import type { Vignette } from '@/types/api';
 import { formatDate } from '@/lib/utils/date';
 
@@ -19,7 +20,7 @@ function renderContent(content: string | null): string {
   if (!content) return '';
   try {
     const json = JSON.parse(content) as object;
-    return generateHTML(json, [StarterKit, Underline, Link]);
+    return generateHTML(json, [StarterKit, Underline, Link, TextStyle, FontSize]);
   } catch {
     return content;
   }
