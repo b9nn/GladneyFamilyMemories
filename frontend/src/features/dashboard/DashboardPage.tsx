@@ -356,7 +356,7 @@ export function DashboardPage() {
 
       <div className={cn('mb-8', fadeIn('delay-0'))}>
         <h1 className="text-3xl font-bold text-foreground">Hello, {greeting}</h1>
-        <p className="mt-1 text-muted-foreground">Welcome to LandTG Memories</p>
+        <p className="mt-1 text-muted-foreground">Welcome to Lorna and Tom’s Memories Website</p>
       </div>
 
       <div className={fadeIn('delay-500')}>
